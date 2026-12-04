@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::fs;
 
-fn top_3(v: &Vec<(&str, &i32)>) -> i32 {
+fn top_3_product(v: &Vec<(&str, &i32)>) -> i32 {
     v.iter()
         .take(3)
         .map(|x| (*x).0.parse::<i32>().expect("NOT AN INT"))
@@ -12,9 +12,9 @@ fn top_3(v: &Vec<(&str, &i32)>) -> i32 {
 fn sol(map: HashMap<&str, i32>) -> () {
     let mut x: Vec<(&str, &i32)> = map.iter().map(|x| (*x.0, x.1)).collect();
     x.sort_by(|x, y| (*y).1.cmp((*x).1));
-    println!("SOL 1 {}", top_3(&x));
+    println!("SOL 1 {}", top_3_product(&x));
     x.reverse();
-    println!("SOL 2 {}", top_3(&x));
+    println!("SOL 2 {}", top_3_product(&x));
 }
 
 fn main() {
