@@ -1,0 +1,6 @@
+src/inputs/*
+.idea/*
+target/*
+*.iml
+*.lock
+*.toml
